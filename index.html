@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমার টপ-আপ শপ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#0f1220;color:#eef;padding-bottom:80px}
+header{padding:16px;font-size:20px;font-weight:700;background:#181c30}
+main{max-width:720px;margin:auto;padding:12px}
+.note{background:#3a2f10;color:#ffd977;padding:10px;border-radius:8px;font-size:14px}
+h2{margin:20px 0 10px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.card{background:#1d2238;border:2px solid transparent;border-radius:12px;padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card.on{border-color:#ff8a00}
+.card b{display:block}.card span{color:#ffb14a}
+.page{display:none}.page.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#181c30}
+nav button{flex:1;padding:16px 4px;background:none;border:0;color:#99a;font:inherit;font-size:13px}
+nav button.on{color:#ff8a00;font-weight:700}
+</style></head><body>
+<header>আমার টপ-আপ শপ</header>
+<main>
+<section class="page on" id="home">
+<p class="note">ডেমো সংস্করণ: দামগুলো নমুনা, অর্ডার ও পেমেন্ট এখনো চালু হয়নি।</p>
+<div id="list"></div>
+</section>
+<section class="page" id="orders"><h2>My Orders</h2><p>এখনো কোনো অর্ডার নেই।</p></section>
+<section class="page" id="money"><h2>Add Money</h2><p>পরের ধাপে যোগ হবে।</p></section>
+<section class="page" id="account"><h2>My Account</h2><p>লগইন পরের ধাপে যোগ হবে।</p></section>
+</main>
+<nav>
+<button class="on" data-p="home">Home</button><button data-p="orders">My Orders</button><button data-p="money">Add Money</button><button data-p="account">My Account</button>
+</nav>
+<script>
+// দাম ও প্যাকেজ এখানে বদলান
+const data={
+"Free Fire ডায়মন্ড (UID)":[["115 ডায়মন্ড",85],["240 ডায়মন্ড",170],["610 ডায়মন্ড",420],["1240 ডায়মন্ড",840]],
+"মেম্বারশিপ":[["Weekly",160],["Monthly",780],["Level Up Pass",180]],
+"সাবস্ক্রিপশন":[["Netflix",400],["Canva",150],["YouTube",200]]};
+for(const [title,items] of Object.entries(data)){
+ list.insertAdjacentHTML("beforeend",`<h2>${title}</h2><div class="grid">${items.map(([n,p])=>`<button class="card"><b>${n}</b><span>৳${p}</span></button>`).join("")}</div>`);
+}
+list.onclick=e=>{const c=e.target.closest(".card");if(!c)return;document.querySelectorAll(".card").forEach(x=>x.classList.toggle("on",x===c))};
+document.querySelector("nav").onclick=e=>{const p=e.target.dataset.p;if(!p)return;
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.id===p));
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===e.target))};
+</script></body></html>
